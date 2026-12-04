@@ -1,0 +1,9 @@
+[
+  {
+    "date": "2026-12-04",
+    "slug": "env-schema-diff",
+    "title": "Env Schema Validator & Diff Tool",
+    "summary": "Validates .env files against annotated .env.example templates (types, enums, regexes, required keys) and safely diffs environment files with automatic secret masking for local development and CI pipelines.",
+    "path": "tools/2026-12-04-env-schema-diff"
+  }
+]
