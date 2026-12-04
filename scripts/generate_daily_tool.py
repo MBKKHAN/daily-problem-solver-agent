@@ -63,6 +63,28 @@ def fetch_github_issue_problems(limit: int = 6) -> list[dict]:
 
 
 def call_llm(prompt: str) -> str:
+    gemini_key = os.getenv("GEMINI_API_KEY")
+    if gemini_key:
+        model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={urllib.parse.quote(gemini_key)}"
+        )
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.4},
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        parts = data["candidates"][0]["content"]["parts"]
+        return "\n".join(p["text"] for p in parts if "text" in p).strip()
+
     if os.getenv("AWS_ACCESS_KEY_ID") and os.getenv("AWS_SECRET_ACCESS_KEY"):
         import boto3
 
