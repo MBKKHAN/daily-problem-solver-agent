@@ -63,9 +63,9 @@ def fetch_github_issue_problems(limit: int = 6) -> list[dict]:
 
 
 def call_llm(prompt: str) -> str:
-    gemini_key = os.getenv("GEMINI_API_KEY")
+    gemini_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if gemini_key:
-        model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        model = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model}:generateContent?key={urllib.parse.quote(gemini_key)}"
@@ -108,8 +108,7 @@ def call_llm(prompt: str) -> str:
         resp = client.responses.create(model=model_name, input=prompt)
         return resp.output_text.strip()
 
-    raise RuntimeError("Set AWS credentials (for Bedrock) or OPENAI_API_KEY before running.")
-
+    raise RuntimeError("Set GEMINI_API_KEY, AWS credentials, or OPENAI_API_KEY before running.")
 
 def extract_json_object(text: str) -> dict:
     cleaned = text.strip()
