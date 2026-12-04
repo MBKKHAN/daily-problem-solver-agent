@@ -77,7 +77,7 @@ def call_llm(prompt: str) -> str:
                 )
                 payload = {
                     "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"temperature": 0.4},
+                    "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"},
                 }
                 req = urllib.request.Request(
                     url,
@@ -128,46 +128,35 @@ def call_llm(prompt: str) -> str:
 
     raise RuntimeError("Set GEMINI_API_KEY, AWS credentials, or OPENAI_API_KEY before running.")
 
-def extract_json_object(text: str) -> dict:
-    cleaned = text.strip()
-    if cleaned.startswith("```"):
-        cleaned = re.sub(r"^```[a-zA-Z]*\n|\n```$", "", cleaned).strip()
+def extract_json_object(raw_text: str) -> dict:
+    text = (raw_text or "").strip()
+    if not text:
+        raise ValueError("LLM returned an empty response when expecting JSON.")
+
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+
     try:
-        return json.loads(cleaned)
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            return parsed
     except json.JSONDecodeError:
-        match = re.search(r"\{.*\}", cleaned, re.DOTALL)
-        if not match:
-            raise
-        return json.loads(match.group(0))
+        pass
 
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        snippet = text[start : end + 1]
+        parsed = json.loads(snippet)
+        if isinstance(parsed, dict):
+            return parsed
 
-def slugify(text: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return slug[:40] or "daily-tool"
-
-
-def load_history(path: str = "history.json") -> dict:
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return {"seen_ids": [], "tools": []}
-
-
-def save_history(history: dict, path: str = "history.json") -> None:
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(history, f, indent=2)
-
-
-def run_pytest(folder: str) -> tuple[bool, str]:
-    proc = subprocess.run(
-        [sys.executable, "-m", "pytest", folder],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    output = (proc.stdout + "\n" + proc.stderr).strip()
-    return proc.returncode == 0, output
-
+    raise ValueError(f"Could not parse JSON object from LLM output starting with: {text[:200]!r}")
 
 def main() -> None:
     history = load_history()
@@ -198,7 +187,14 @@ Return ONLY valid JSON with these exact keys:
 - "leads_md": markdown listing 3-5 relevant prospect personas/sources from the items and a personalized, non-spammy 7-day free trial outreach template (for human review before sending)
 """
 
-    payload = extract_json_object(call_llm(prompt))
+    for _json_try in range(3):
+        try:
+            payload = extract_json_object(call_llm(prompt))
+            break
+        except ValueError:
+            if _json_try == 2:
+                raise
+            time.sleep(2)
     slug = slugify(payload["tool_name"])
     folder = os.path.join("tools", f"{today}-{slug}")
     os.makedirs(folder, exist_ok=True)
