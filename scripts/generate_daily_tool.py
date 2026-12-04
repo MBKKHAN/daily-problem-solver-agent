@@ -185,8 +185,14 @@ def main() -> None:
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     prompt = build_prompt(history, date_str)
 
+    import ast
+    import shutil
+
+    target_dir = None
     payload = None
+    slug = ""
     for attempt in range(3):
+        candidate_dir = None
         try:
             raw = call_llm(prompt)
             payload = extract_json_object(raw)
@@ -201,29 +207,38 @@ def main() -> None:
             ):
                 if not isinstance(payload.get(req_key), str) or not payload[req_key].strip():
                     raise ValueError(f"Missing or empty field: {req_key}")
+
+            main_code = payload["main_py"].strip() + "\n"
+            test_code = payload["test_main_py"].strip() + "\n"
+            ast.parse(main_code, filename="main.py")
+            ast.parse(test_code, filename="test_main.py")
+
+            slug = slugify(payload["slug"])
+            candidate_dir = TOOLS_DIR / f"{date_str}-{slug}"
+            suffix = 2
+            while candidate_dir.exists():
+                candidate_dir = TOOLS_DIR / f"{date_str}-{slug}-{suffix}"
+                suffix += 1
+            candidate_dir.mkdir(parents=True, exist_ok=True)
+
+            (candidate_dir / "main.py").write_text(main_code, encoding="utf-8")
+            (candidate_dir / "test_main.py").write_text(test_code, encoding="utf-8")
+            (candidate_dir / "README.md").write_text(payload["readme_md"].strip() + "\n", encoding="utf-8")
+            (candidate_dir / "MONETIZATION.md").write_text(
+                payload["monetization_md"].strip() + "\n", encoding="utf-8"
+            )
+
+            subprocess.run([sys.executable, "-m", "pytest", str(candidate_dir)], check=True)
+            target_dir = candidate_dir
             break
-        except Exception:
+        except Exception as exc:
+            if candidate_dir and candidate_dir.exists():
+                shutil.rmtree(candidate_dir, ignore_errors=True)
             if attempt == 2:
-                raise
+                raise RuntimeError(f"Failed after 3 attempts: {exc}") from exc
             time.sleep(2)
 
-    assert payload is not None
-    slug = slugify(payload["slug"])
-    target_dir = TOOLS_DIR / f"{date_str}-{slug}"
-    suffix = 2
-    while target_dir.exists():
-        target_dir = TOOLS_DIR / f"{date_str}-{slug}-{suffix}"
-        suffix += 1
-    target_dir.mkdir(parents=True, exist_ok=True)
-
-    (target_dir / "main.py").write_text(payload["main_py"].strip() + "\n", encoding="utf-8")
-    (target_dir / "test_main.py").write_text(payload["test_main_py"].strip() + "\n", encoding="utf-8")
-    (target_dir / "README.md").write_text(payload["readme_md"].strip() + "\n", encoding="utf-8")
-    (target_dir / "MONETIZATION.md").write_text(
-        payload["monetization_md"].strip() + "\n", encoding="utf-8"
-    )
-
-    subprocess.run([sys.executable, "-m", "pytest", str(target_dir)], check=True)
+    assert payload is not None and target_dir is not None
 
     history.append(
         {
