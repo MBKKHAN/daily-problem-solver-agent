@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT_DIR / "tools"
 HISTORY_FILE = ROOT_DIR / "history.json"
+CATALOG_FILE = ROOT_DIR / "CATALOG.md"
 
 
 def load_history() -> list[dict]:
@@ -27,6 +28,24 @@ def load_history() -> list[dict]:
 
 def save_history(history: list[dict]) -> None:
     HISTORY_FILE.write_text(json.dumps(history, indent=2) + "\n", encoding="utf-8")
+
+
+def update_catalog(history: list[dict]) -> None:
+    lines = [
+        "# Daily Problem-Solving Tools Catalog",
+        "",
+        "Automatically generated, `pytest`-verified Python utilities targeting high-frequency operational and business bottlenecks.",
+        "",
+        "| Date | Tool | Summary | Path |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for item in reversed(history):
+        date_col = item.get("date", "")
+        title_col = item.get("title", item.get("slug", ""))
+        summary_col = str(item.get("summary", "")).replace("|", "\\|").replace("\n", " ")
+        path_col = item.get("path", "")
+        lines.append(f"| {date_col} | **{title_col}** | {summary_col} | `{path_col}` |")
+    CATALOG_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def call_llm(prompt: str) -> str:
@@ -65,7 +84,9 @@ def call_llm(prompt: str) -> str:
                     if not candidates:
                         continue
                     parts = (candidates[0].get("content") or {}).get("parts") or []
-                    text = "\n".join(p["text"] for p in parts if isinstance(p, dict) and "text" in p).strip()
+                    text = "\n".join(
+                        p["text"] for p in parts if isinstance(p, dict) and "text" in p
+                    ).strip()
                     if text:
                         return text
                 except urllib.error.HTTPError as e:
@@ -140,18 +161,21 @@ def slugify(name: str) -> str:
 
 
 def build_prompt(history: list[dict], date_str: str) -> str:
-    recent_names = [item.get("slug", "") for item in history[-15:] if item.get("slug")]
+    recent_names = [item.get("slug", "") for item in history[-20:] if item.get("slug")]
     return (
-        f"Today's UTC date is {date_str}. Design a practical, self-contained Python CLI/utility tool "
-        f"that solves a real recurring developer, data, or operational problem using ONLY the Python standard library.\n"
+        f"Today's UTC date is {date_str}. Design a practical, high-utility Python CLI tool "
+        f"that solves a high-frequency daily operational, data, billing, API, or DevOps bottleneck "
+        f"with clear commercial or client-service value, using ONLY the Python standard library.\n"
         f"Avoid these already-used tool slugs: {recent_names}\n"
         f"Return ONLY a single valid JSON object with these exact keys:\n"
-        f'- "slug": short kebab-case name (e.g. "log-rotator-analyzer")\n'
+        f'- "slug": short kebab-case name (e.g. "csv-invoice-reconciler")\n'
         f'- "title": clear human-readable tool title\n'
-        f'- "summary": 1-2 sentence problem & solution summary\n'
+        f'- "summary": 1-2 sentence problem & solution summary focused on daily operational impact\n'
         f'- "main_py": complete, clean Python code for main.py (stdlib only)\n'
         f'- "test_main_py": complete pytest test suite in test_main.py importing from main\n'
-        f'- "readme_md": concise README.md with usage examples\n'
+        f'- "readme_md": concise README.md with setup and CLI usage examples\n'
+        f'- "monetization_md": MONETIZATION.md covering target buyer/user, daily cost of the problem, '
+        f"how to package as a paid freelance service or micro-SaaS/API offer, and a short outreach/post draft\n"
     )
 
 
@@ -166,7 +190,15 @@ def main() -> None:
         try:
             raw = call_llm(prompt)
             payload = extract_json_object(raw)
-            for req_key in ("slug", "title", "summary", "main_py", "test_main_py", "readme_md"):
+            for req_key in (
+                "slug",
+                "title",
+                "summary",
+                "main_py",
+                "test_main_py",
+                "readme_md",
+                "monetization_md",
+            ):
                 if not isinstance(payload.get(req_key), str) or not payload[req_key].strip():
                     raise ValueError(f"Missing or empty field: {req_key}")
             break
@@ -187,6 +219,9 @@ def main() -> None:
     (target_dir / "main.py").write_text(payload["main_py"].strip() + "\n", encoding="utf-8")
     (target_dir / "test_main.py").write_text(payload["test_main_py"].strip() + "\n", encoding="utf-8")
     (target_dir / "README.md").write_text(payload["readme_md"].strip() + "\n", encoding="utf-8")
+    (target_dir / "MONETIZATION.md").write_text(
+        payload["monetization_md"].strip() + "\n", encoding="utf-8"
+    )
 
     subprocess.run([sys.executable, "-m", "pytest", str(target_dir)], check=True)
 
@@ -200,6 +235,7 @@ def main() -> None:
         }
     )
     save_history(history)
+    update_catalog(history)
     print(f"Success! Generated and verified: {target_dir.relative_to(ROOT_DIR)}")
 
 
