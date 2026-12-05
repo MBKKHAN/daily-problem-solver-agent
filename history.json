@@ -5,5 +5,12 @@
     "title": "Env Schema Validator & Diff Tool",
     "summary": "Validates .env files against annotated .env.example templates (types, enums, regexes, required keys) and safely diffs environment files with automatic secret masking for local development and CI pipelines.",
     "path": "tools/2026-12-04-env-schema-diff"
+  },
+  {
+    "date": "2026-12-05",
+    "slug": "log-metric-aggregator",
+    "title": "Production Log Metric Aggregator",
+    "summary": "Instantly parses newline-delimited operational or server logs to compute error rates, latency percentiles, and traffic volume without expensive SaaS log indexing. Solves the daily bottleneck of rapidly auditing system health or extracting metrics for client SLA reporting.",
+    "path": "tools/2026-12-05-log-metric-aggregator"
   }
 ]
