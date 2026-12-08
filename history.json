@@ -19,5 +19,12 @@
     "title": "CSV Payout & Ledger Reconciler CLI",
     "summary": "Eliminates manual daily spreadsheet cross-checking by automatically reconciling internal order/invoice CSV ledgers against payment processor payout CSVs. Detects missing settlements, cent-level amount drift, fee overcharges, net-math errors, and duplicate entries in seconds with CI-ready exit codes and audit reports.",
     "path": "tools/2026-12-06-csv-payout-reconciler"
+  },
+  {
+    "date": "2026-12-08",
+    "slug": "json-schema-doc-generator",
+    "title": "JSON Schema & Data Dictionary Documenter",
+    "summary": "Automates the generation of clean, human-readable Markdown data dictionaries and integration specs directly from raw JSON API payloads or JSON Schema files, eliminating manual documentation drift for client-facing APIs.",
+    "path": "tools/2026-12-08-json-schema-doc-generator"
   }
 ]
