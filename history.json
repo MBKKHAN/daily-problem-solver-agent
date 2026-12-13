@@ -26,5 +26,12 @@
     "title": "JSON Schema & Data Dictionary Documenter",
     "summary": "Automates the generation of clean, human-readable Markdown data dictionaries and integration specs directly from raw JSON API payloads or JSON Schema files, eliminating manual documentation drift for client-facing APIs.",
     "path": "tools/2026-12-08-json-schema-doc-generator"
+  },
+  {
+    "date": "2026-12-13",
+    "slug": "webhook-dlq-replayer",
+    "title": "Webhook DLQ Replayer & Signature Auditor",
+    "summary": "Replays dead-lettered webhook events (JSON/JSONL) against target API endpoints with automatic HMAC-SHA256 re-signing, rate limiting, exponential backoff, and failure isolation. Eliminates hours of brittle manual curl scripting when recovering dropped payment, e-commerce, or SaaS integration webhooks.",
+    "path": "tools/2026-12-13-webhook-dlq-replayer"
   }
 ]
