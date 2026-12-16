@@ -33,5 +33,12 @@
     "title": "Webhook DLQ Replayer & Signature Auditor",
     "summary": "Replays dead-lettered webhook events (JSON/JSONL) against target API endpoints with automatic HMAC-SHA256 re-signing, rate limiting, exponential backoff, and failure isolation. Eliminates hours of brittle manual curl scripting when recovering dropped payment, e-commerce, or SaaS integration webhooks.",
     "path": "tools/2026-12-13-webhook-dlq-replayer"
+  },
+  {
+    "date": "2026-12-16",
+    "slug": "saas-seat-auditor",
+    "title": "SaaS Seat & License Waste Auditor",
+    "summary": "Audits SaaS user seat exports against HR/IdP directories and login activity to detect orphaned, stale, and duplicate licenses. Calculates exact monthly and annualized recoverable spend in seconds using zero external dependencies.",
+    "path": "tools/2026-12-16-saas-seat-auditor"
   }
 ]
