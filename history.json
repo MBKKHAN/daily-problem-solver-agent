@@ -40,5 +40,12 @@
     "title": "SaaS Seat & License Waste Auditor",
     "summary": "Audits SaaS user seat exports against HR/IdP directories and login activity to detect orphaned, stale, and duplicate licenses. Calculates exact monthly and annualized recoverable spend in seconds using zero external dependencies.",
     "path": "tools/2026-12-16-saas-seat-auditor"
+  },
+  {
+    "date": "2026-12-17",
+    "slug": "cloud-cost-anomaly-detector",
+    "title": "Cloud Cost Anomaly Detector",
+    "summary": "Parses AWS/GCP/Azure CSV billing exports and instantly flags daily cost spikes exceeding a dynamic percentage threshold per service SKU, preventing runaway cloud waste and unbudgeted billing surprises.",
+    "path": "tools/2026-12-17-cloud-cost-anomaly-detector"
   }
 ]

@@ -4,6 +4,7 @@ Automatically generated, `pytest`-verified Python utilities targeting high-frequ
 
 | Date | Tool | Summary | Path |
 | :--- | :--- | :--- | :--- |
+| 2026-12-17 | **Cloud Cost Anomaly Detector** | Parses AWS/GCP/Azure CSV billing exports and instantly flags daily cost spikes exceeding a dynamic percentage threshold per service SKU, preventing runaway cloud waste and unbudgeted billing surprises. | `tools/2026-12-17-cloud-cost-anomaly-detector` |
 | 2026-12-16 | **SaaS Seat & License Waste Auditor** | Audits SaaS user seat exports against HR/IdP directories and login activity to detect orphaned, stale, and duplicate licenses. Calculates exact monthly and annualized recoverable spend in seconds using zero external dependencies. | `tools/2026-12-16-saas-seat-auditor` |
 | 2026-12-13 | **Webhook DLQ Replayer & Signature Auditor** | Replays dead-lettered webhook events (JSON/JSONL) against target API endpoints with automatic HMAC-SHA256 re-signing, rate limiting, exponential backoff, and failure isolation. Eliminates hours of brittle manual curl scripting when recovering dropped payment, e-commerce, or SaaS integration webhooks. | `tools/2026-12-13-webhook-dlq-replayer` |
 | 2026-12-08 | **JSON Schema & Data Dictionary Documenter** | Automates the generation of clean, human-readable Markdown data dictionaries and integration specs directly from raw JSON API payloads or JSON Schema files, eliminating manual documentation drift for client-facing APIs. | `tools/2026-12-08-json-schema-doc-generator` |
