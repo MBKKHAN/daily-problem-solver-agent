@@ -47,5 +47,12 @@
     "title": "Cloud Cost Anomaly Detector",
     "summary": "Parses AWS/GCP/Azure CSV billing exports and instantly flags daily cost spikes exceeding a dynamic percentage threshold per service SKU, preventing runaway cloud waste and unbudgeted billing surprises.",
     "path": "tools/2026-12-17-cloud-cost-anomaly-detector"
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "api-rate-limit-proxy-sim",
+    "title": "API Rate Limit & Quota Exhaustion Simulator",
+    "summary": "Simulates complex third-party API rate limits (token bucket, sliding window, concurrency caps) against your app's outbound traffic to prevent production outages. Saves engineering hours by validating resilience pipelines before hitting expensive rate-limiting blocks in production.",
+    "path": "tools/2026-12-20-api-rate-limit-proxy-sim"
   }
 ]

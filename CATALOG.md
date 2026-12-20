@@ -4,6 +4,7 @@ Automatically generated, `pytest`-verified Python utilities targeting high-frequ
 
 | Date | Tool | Summary | Path |
 | :--- | :--- | :--- | :--- |
+| 2026-12-20 | **API Rate Limit & Quota Exhaustion Simulator** | Simulates complex third-party API rate limits (token bucket, sliding window, concurrency caps) against your app's outbound traffic to prevent production outages. Saves engineering hours by validating resilience pipelines before hitting expensive rate-limiting blocks in production. | `tools/2026-12-20-api-rate-limit-proxy-sim` |
 | 2026-12-17 | **Cloud Cost Anomaly Detector** | Parses AWS/GCP/Azure CSV billing exports and instantly flags daily cost spikes exceeding a dynamic percentage threshold per service SKU, preventing runaway cloud waste and unbudgeted billing surprises. | `tools/2026-12-17-cloud-cost-anomaly-detector` |
 | 2026-12-16 | **SaaS Seat & License Waste Auditor** | Audits SaaS user seat exports against HR/IdP directories and login activity to detect orphaned, stale, and duplicate licenses. Calculates exact monthly and annualized recoverable spend in seconds using zero external dependencies. | `tools/2026-12-16-saas-seat-auditor` |
 | 2026-12-13 | **Webhook DLQ Replayer & Signature Auditor** | Replays dead-lettered webhook events (JSON/JSONL) against target API endpoints with automatic HMAC-SHA256 re-signing, rate limiting, exponential backoff, and failure isolation. Eliminates hours of brittle manual curl scripting when recovering dropped payment, e-commerce, or SaaS integration webhooks. | `tools/2026-12-13-webhook-dlq-replayer` |
