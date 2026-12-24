@@ -54,5 +54,12 @@
     "title": "API Rate Limit & Quota Exhaustion Simulator",
     "summary": "Simulates complex third-party API rate limits (token bucket, sliding window, concurrency caps) against your app's outbound traffic to prevent production outages. Saves engineering hours by validating resilience pipelines before hitting expensive rate-limiting blocks in production.",
     "path": "tools/2026-12-20-api-rate-limit-proxy-sim"
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "sql-migration-linter",
+    "title": "Production SQL Migration Linter & Safety Gate",
+    "summary": "Catches dangerous, lock-inducing SQL schema changes (like unindexed foreign keys or table locks) in CI/CD before they crash production databases. Eliminates expensive outages and manual code review bottlenecks.",
+    "path": "tools/2026-12-24-sql-migration-linter"
   }
 ]
