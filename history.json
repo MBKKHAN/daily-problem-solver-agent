@@ -61,5 +61,12 @@
     "title": "Production SQL Migration Linter & Safety Gate",
     "summary": "Catches dangerous, lock-inducing SQL schema changes (like unindexed foreign keys or table locks) in CI/CD before they crash production databases. Eliminates expensive outages and manual code review bottlenecks.",
     "path": "tools/2026-12-24-sql-migration-linter"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "ssl-cert-monitor-cli",
+    "title": "SSL Certificate Expiry & Cipher Auditor CLI",
+    "summary": "Audits SSL/TLS certificates across a list of endpoints for expiration windows and weak cryptographic configurations, preventing outages and security compliance failures.",
+    "path": "tools/2026-12-25-ssl-cert-monitor-cli"
   }
 ]

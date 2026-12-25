@@ -4,6 +4,7 @@ Automatically generated, `pytest`-verified Python utilities targeting high-frequ
 
 | Date | Tool | Summary | Path |
 | :--- | :--- | :--- | :--- |
+| 2026-12-25 | **SSL Certificate Expiry & Cipher Auditor CLI** | Audits SSL/TLS certificates across a list of endpoints for expiration windows and weak cryptographic configurations, preventing outages and security compliance failures. | `tools/2026-12-25-ssl-cert-monitor-cli` |
 | 2026-12-24 | **Production SQL Migration Linter & Safety Gate** | Catches dangerous, lock-inducing SQL schema changes (like unindexed foreign keys or table locks) in CI/CD before they crash production databases. Eliminates expensive outages and manual code review bottlenecks. | `tools/2026-12-24-sql-migration-linter` |
 | 2026-12-20 | **API Rate Limit & Quota Exhaustion Simulator** | Simulates complex third-party API rate limits (token bucket, sliding window, concurrency caps) against your app's outbound traffic to prevent production outages. Saves engineering hours by validating resilience pipelines before hitting expensive rate-limiting blocks in production. | `tools/2026-12-20-api-rate-limit-proxy-sim` |
 | 2026-12-17 | **Cloud Cost Anomaly Detector** | Parses AWS/GCP/Azure CSV billing exports and instantly flags daily cost spikes exceeding a dynamic percentage threshold per service SKU, preventing runaway cloud waste and unbudgeted billing surprises. | `tools/2026-12-17-cloud-cost-anomaly-detector` |
