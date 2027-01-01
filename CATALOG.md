@@ -4,6 +4,7 @@ Automatically generated, `pytest`-verified Python utilities targeting high-frequ
 
 | Date | Tool | Summary | Path |
 | :--- | :--- | :--- | :--- |
+| 2027-01-01 | **OpenAPI Breaking Change Diff CLI** | Detects breaking API contract changes between two OpenAPI 3.x JSON specs—such as removed endpoints, new required request fields, removed response properties, and type mismatches—before code hits production. Runs locally or as a zero-dependency CI gate to prevent accidental client, SDK, and partner integration outages. | `tools/2027-01-01-openapi-breaking-diff` |
 | 2026-12-25 | **SSL Certificate Expiry & Cipher Auditor CLI** | Audits SSL/TLS certificates across a list of endpoints for expiration windows and weak cryptographic configurations, preventing outages and security compliance failures. | `tools/2026-12-25-ssl-cert-monitor-cli` |
 | 2026-12-24 | **Production SQL Migration Linter & Safety Gate** | Catches dangerous, lock-inducing SQL schema changes (like unindexed foreign keys or table locks) in CI/CD before they crash production databases. Eliminates expensive outages and manual code review bottlenecks. | `tools/2026-12-24-sql-migration-linter` |
 | 2026-12-20 | **API Rate Limit & Quota Exhaustion Simulator** | Simulates complex third-party API rate limits (token bucket, sliding window, concurrency caps) against your app's outbound traffic to prevent production outages. Saves engineering hours by validating resilience pipelines before hitting expensive rate-limiting blocks in production. | `tools/2026-12-20-api-rate-limit-proxy-sim` |

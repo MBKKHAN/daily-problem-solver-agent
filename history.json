@@ -68,5 +68,12 @@
     "title": "SSL Certificate Expiry & Cipher Auditor CLI",
     "summary": "Audits SSL/TLS certificates across a list of endpoints for expiration windows and weak cryptographic configurations, preventing outages and security compliance failures.",
     "path": "tools/2026-12-25-ssl-cert-monitor-cli"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "openapi-breaking-diff",
+    "title": "OpenAPI Breaking Change Diff CLI",
+    "summary": "Detects breaking API contract changes between two OpenAPI 3.x JSON specs\u2014such as removed endpoints, new required request fields, removed response properties, and type mismatches\u2014before code hits production. Runs locally or as a zero-dependency CI gate to prevent accidental client, SDK, and partner integration outages.",
+    "path": "tools/2027-01-01-openapi-breaking-diff"
   }
 ]
